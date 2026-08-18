@@ -1,0 +1,7 @@
+interface:
+  display_name: "产品拆解"
+  short_description: "用页面证据还原用户旅程、Agent 契约、产品架构与功能等价 Prompt"
+  default_prompt: "使用 $product-teardown，从真实页面和操作记录出发，区分事实、推断与未知，完成本轮指定的产品拆解目标。"
+
+policy:
+  allow_implicit_invocation: true
