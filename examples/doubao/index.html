@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基于豆包官方页面、协议与功能说明整理的证据型产品拆解。">
+  <title>豆包产品拆解｜2026</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --text: #182033;
+      --muted: #667085;
+      --line: #dfe4ee;
+      --brand: #5b52e8;
+      --brand-dark: #2d286f;
+      --brand-soft: #eeedff;
+      --cyan: #147d8f;
+      --cyan-soft: #e4f7fa;
+      --green: #1f8a62;
+      --green-soft: #e8f7f0;
+      --amber: #a66208;
+      --amber-soft: #fff4dd;
+      --red: #b33a3a;
+      --red-soft: #ffeded;
+      --shadow: 0 16px 42px rgba(37, 32, 105, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+    .hero {
+      padding: 74px 0 56px;
+      background:
+        radial-gradient(circle at 78% 16%, rgba(113, 220, 255, .24), transparent 31%),
+        radial-gradient(circle at 20% 88%, rgba(151, 126, 255, .25), transparent 34%),
+        linear-gradient(135deg, #1d194f 0%, #453cae 55%, #6961ee 100%);
+      color: #fff;
+    }
+    .eyebrow { margin: 0 0 12px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+    h1 { margin: 0; font-size: clamp(40px, 7vw, 76px); line-height: 1.03; letter-spacing: -.04em; }
+    .hero-copy { max-width: 860px; margin: 22px 0 0; font-size: clamp(17px, 2vw, 22px); color: rgba(255,255,255,.84); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero-meta span { padding: 7px 11px; border: 1px solid rgba(255,255,255,.26); border-radius: 999px; font-size: 13px; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(247,248,251,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { display: flex; gap: 18px; overflow-x: auto; padding: 13px 0; scrollbar-width: none; }
+    nav::-webkit-scrollbar { display: none; }
+    nav a { flex: none; color: var(--muted); text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--brand); }
+    main { padding: 36px 0 70px; }
+    section { scroll-margin-top: 68px; margin-top: 46px; }
+    section:first-child { margin-top: 0; }
+    h2 { margin: 0 0 18px; font-size: clamp(25px, 4vw, 36px); line-height: 1.2; letter-spacing: -.02em; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    p { margin: 0 0 12px; }
+    .lead-card { padding: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .lead-card strong { color: var(--brand); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .card p, .card li { color: var(--muted); }
+    .metric { font-size: 27px; font-weight: 750; color: var(--brand); }
+    .label { color: var(--muted); font-size: 13px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 20px; }
+    .tag { display: inline-flex; align-items: center; width: fit-content; padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 650; }
+    .fact { color: var(--green); background: var(--green-soft); }
+    .infer { color: var(--amber); background: var(--amber-soft); }
+    .unknown { color: var(--red); background: var(--red-soft); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 790px; }
+    th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    tr:last-child td { border-bottom: 0; }
+    th { background: #f1f3f8; color: #344054; font-size: 13px; letter-spacing: .02em; }
+    td { font-size: 14px; }
+    .journey { display: grid; gap: 8px; }
+    .journey-row { display: grid; grid-template-columns: 78px 1fr 36px 1fr 36px 1fr; align-items: center; gap: 8px; }
+    .journey-step { min-height: 96px; padding: 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .journey-step b { display: block; margin-bottom: 4px; }
+    .journey-step span { color: var(--muted); font-size: 13px; }
+    .arrow { text-align: center; color: var(--brand); font-size: 22px; }
+    .lane { color: var(--muted); font-size: 13px; font-weight: 650; }
+    .mechanism { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .node { position: relative; display: grid; place-items: center; min-height: 94px; padding: 12px; text-align: center; border-radius: 12px; background: var(--brand-soft); color: var(--brand-dark); font-weight: 650; }
+    .node:not(:last-child)::after { content: "→"; position: absolute; right: -18px; top: 50%; transform: translateY(-50%); color: var(--brand); font-size: 20px; }
+    .callout { padding: 18px 20px; border-left: 4px solid var(--brand); background: var(--brand-soft); border-radius: 0 12px 12px 0; }
+    .callout.warning { border-left-color: var(--amber); background: var(--amber-soft); }
+    .emotion { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .emotion div { padding: 16px; border-radius: 12px; background: var(--cyan-soft); border: 1px solid #c9e9ef; }
+    .emotion strong { display: block; color: var(--cyan); }
+    .priority { width: 44px; height: 28px; display: inline-grid; place-items: center; border-radius: 7px; color: #fff; background: var(--brand); font-size: 12px; font-weight: 700; }
+    .priority.p1 { background: var(--cyan); }
+    .priority.p2 { background: var(--muted); }
+    .source-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+    .source-list li { padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .evidence { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand-dark); font-weight: 700; }
+    footer { padding: 30px 0 48px; color: var(--muted); border-top: 1px solid var(--line); font-size: 13px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .mechanism { grid-template-columns: 1fr; gap: 8px; }
+      .node:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -23px; transform: translateX(-50%); }
+      .journey-row { grid-template-columns: 62px 1fr; }
+      .journey-row .arrow { transform: rotate(90deg); }
+      .emotion { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 22px, 1180px); }
+      .hero { padding: 48px 0 38px; }
+      .grid, .emotion { grid-template-columns: 1fr; }
+      .lead-card { padding: 20px; }
+      th, td { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <p class="eyebrow">Evidence-backed product teardown</p>
+      <h1>豆包<br>产品拆解</h1>
+      <p class="hero-copy">从多模态 AI 对话入口，延展到搜索、创作、办公、云盘、记忆和可接管的任务执行。</p>
+      <div class="hero-meta">
+        <span>分析日期：2026-08-19</span>
+        <span>范围：Web / App / PC / 协议</span>
+        <span>来源：豆包官方页面</span>
+        <span>未登录实测</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-wrap">
+    <nav class="shell" aria-label="章节导航">
+      <a href="#summary">核心结论</a>
+      <a href="#scope">范围与证据</a>
+      <a href="#positioning">产品定位</a>
+      <a href="#journey">用户旅程</a>
+      <a href="#mechanism">核心机制</a>
+      <a href="#data">数据模型</a>
+      <a href="#experience">体验判断</a>
+      <a href="#business">商业模式</a>
+      <a href="#opportunities">产品机会</a>
+      <a href="#evidence">证据索引</a>
+    </nav>
+  </div>
+
+  <main class="shell">
+    <section id="summary">
+      <div class="lead-card">
+        <span class="tag infer">合理推断</span>
+        <h2>豆包正在从“聊天机器人”扩展为个人 AI 操作入口</h2>
+        <p>豆包以低门槛的文字、语音、图片和文件对话建立日常入口，再将需求路由到实时搜索、图片／视频／音乐创作、PPT 与写作、录音转写、编程和浏览器任务。记忆、聊天历史、私密创作资产和 AI 云盘承担连续性，飞书与抖音生态承担跨产品执行与分发。</p>
+        <p><strong>核心价值链：</strong>自然语言表达意图 → 选择或识别任务类型 → 模型／工具执行 → 对话或资产交付 → 记忆与云盘沉淀 → 修改、分享或继续执行。<span class="evidence">E01–E09</span></p>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <div class="card"><div class="metric">4 类</div><div class="label">文字、语音、图片、文件输入</div></div>
+        <div class="card"><div class="metric">3 个资产面</div><div class="label">对话历史、个人页私密、AI 云盘</div></div>
+        <div class="card"><div class="metric">可接管</div><div class="label">任务模式支持用户登录并随时终止</div></div>
+      </div>
+    </section>
+
+    <section id="scope">
+      <h2>查看范围与证据边界</h2>
+      <div class="legend">
+        <span class="tag fact">页面事实</span>
+        <span class="tag infer">合理推断</span>
+        <span class="tag unknown">尚未确认</span>
+      </div>
+      <div class="grid">
+        <article class="card"><h3>已覆盖</h3><p>官网定位、功能介绍、隐私政策、用户协议、算法模型备案、云盘须知、记忆 FAQ、付费服务协议和桌面端说明。</p></article>
+        <article class="card"><h3>未实测</h3><p>未登录真实账号，未发送提示词、文件、语音或图片，未运行任务模式，未购买会员，也未触碰用户历史与敏感资料。</p></article>
+        <article class="card"><h3>不能证明</h3><p>当前实时 UI、免费额度、会员价格、任务成功率、生成质量、错误恢复、资产同步延迟、内部 Agent 数量及工具实现。</p></article>
+      </div>
+      <div class="callout warning" style="margin-top:18px"><strong>证据限制：</strong>官方协议能够证明功能与数据处理机制被公开描述，不能证明每个平台、账号、地区或版本当前都开放同一功能。<span class="evidence">E03</span></div>
+    </section>
+
+    <section id="positioning">
+      <h2>定位与价值主张</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>拆解结论</th><th>证据等级</th></tr></thead>
+          <tbody>
+            <tr><td>核心用户</td><td>需要中文信息获取、学习辅助、内容创作和日常办公的一般用户；另有企业版与智能设备场景。</td><td><span class="tag infer">合理推断</span> <span class="evidence">E01,E03</span></td></tr>
+            <tr><td>核心任务</td><td>问答、实时搜索、语音互动、图片／视频／音乐生成、PPT／写作、转写、编程和网页任务。</td><td><span class="tag fact">页面事实</span> <span class="evidence">E01,E03–E05</span></td></tr>
+            <tr><td>主承诺</td><td>以自然语言“解答疑问、提供建议、激发灵感、提升效率”，同时支持可定制智能体。</td><td><span class="tag fact">页面事实</span> <span class="evidence">E02</span></td></tr>
+            <tr><td>差异化</td><td>对话、创作、办公、任务执行与字节生态被放在同一账号和资产体系中。</td><td><span class="tag infer">合理推断</span> <span class="evidence">E03–E09</span></td></tr>
+            <tr><td>替代品</td><td>DeepSeek、Kimi、通义、ChatGPT、Claude、搜索引擎、办公套件和独立创作工具。</td><td><span class="tag infer">合理推断</span></td></tr>
+            <tr><td>主要风险</td><td>能力面扩大后，用户更难理解本轮使用了什么数据、调用了什么工具、产物保存在哪里以及结果是否可信。</td><td><span class="tag infer">合理推断</span> <span class="evidence">E03–E08</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="journey">
+      <h2>主用户旅程</h2>
+      <div class="journey" aria-label="豆包用户旅程">
+        <div class="journey-row">
+          <div class="lane">进入</div>
+          <div class="journey-step"><b>发现入口</b><span>进入 Web、App、PC、插件或合作设备。<span class="evidence">E10</span></span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>登录／授权</b><span>账号登录；按功能授予麦克风、相机、相册、文件或位置权限。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>表达意图</b><span>发送文字、语音、图片、文件，或点击操作栏指令。<span class="evidence">E03</span></span></div>
+        </div>
+        <div class="journey-row">
+          <div class="lane">执行</div>
+          <div class="journey-step"><b>选择能力</b><span>对话／搜索／创作／办公／任务模式；自动路由逻辑未知。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>等待处理</b><span>模型生成，或调用浏览器、云盘与飞书等执行能力。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>需要接管？</b><span>任务模式登录或安全验证时，用户接管后再继续。<span class="evidence">E05</span></span></div>
+        </div>
+        <div class="journey-row">
+          <div class="lane">交付</div>
+          <div class="journey-step"><b>查看结果</b><span>获得回答、搜索结果、图片／视频／音乐、文档、转写或应用。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>满意？</b><span>满意则保存／分享；不满意则补充、反馈、重做或局部修改。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>资产沉淀</b><span>进入对话、个人页私密或 AI 云盘，部分产物同步飞书。<span class="evidence">E04,E06</span></span></div>
+        </div>
+        <div class="journey-row">
+          <div class="lane">失败</div>
+          <div class="journey-step"><b>输入／权限不足</b><span>拒绝对应权限则该输入方式不可用，但其他功能可继续。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>执行异常</b><span>模型错误、误操作、安全限制、余额／额度或第三方页面变化；具体提示未实测。</span></div><div class="arrow">→</div>
+          <div class="journey-step"><b>恢复选择</b><span>终止、修改输入、重新授权、接管、重试或反馈；资产是否重复创建未知。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mechanism">
+      <h2>核心产品机制</h2>
+      <div class="mechanism">
+        <div class="node">多模态输入</div>
+        <div class="node">意图与上下文</div>
+        <div class="node">能力选择</div>
+        <div class="node">模型／搜索／浏览器</div>
+        <div class="node">结果验证</div>
+        <div class="node">资产交付</div>
+        <div class="node">记忆与复用</div>
+      </div>
+      <div class="callout" style="margin-top:24px"><strong>能力边界：</strong>页面事实支持多个功能阶段和工具面存在，但没有证据证明豆包在本次场景中采用固定多 Agent 架构。这里描述的是产品功能链，不是隐藏调用流程。<span class="evidence">E03–E08</span></div>
+      <div class="table-wrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>功能阶段</th><th>输入</th><th>系统结果</th><th>完成证据</th><th>用户控制</th><th>主要失败</th></tr></thead>
+          <tbody>
+            <tr><td>智能对话／搜索</td><td>文字、语音、图片、文件、位置授权</td><td>回答、实时搜索结果、语音回复</td><td>结果实际显示并可继续对话</td><td>补充、打断、反馈、开关记忆</td><td>不准确、无权限、来源不足</td></tr>
+            <tr><td>AI 创作</td><td>提示词、参考图／视频、可选分身</td><td>图片、视频、音乐或 AI 写真</td><td>资产存在于个人页私密</td><td>公开／私密、制作同款、删除</td><td>安全审核、肖像授权、生成失败</td></tr>
+            <tr><td>AI 办公</td><td>指令、选中文本、文件、录音</td><td>PPT、文档、转写、总结、应用</td><td>产物进入云盘并可打开</td><td>查看、编辑、管理、分享</td><td>同步、权限、格式或第三方服务异常</td></tr>
+            <tr><td>任务模式</td><td>目标、网页状态、登录会话</td><td>可见浏览器操作与任务结果</td><td>页面结果和任务状态一致</td><td>接管登录、随时终止</td><td>误操作、Cookie 失效、页面变化</td></tr>
+            <tr><td>记忆</td><td>历史对话与明确记住／忘记指令</td><td>偏好摘要作为后续背景</td><td>记忆设置页可查阅</td><td>开关、单条／全部删除</td><td>容量覆盖、刷新延迟、误记</td></tr>
+            <tr><td>资产管理</td><td>生成或上传内容</td><td>对话、私密页、云盘、飞书资产</td><td>资产可再次访问</td><td>删除、分享、公开／私密</td><td>多存储面状态不一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2>信息与资产模型</h2>
+      <div class="grid">
+        <article class="card"><h3>Account</h3><p>豆包账号、登录方式、设备与会员／企业权限。</p></article>
+        <article class="card"><h3>Conversation</h3><p>对话线程、消息、输入附件、搜索和反馈。</p></article>
+        <article class="card"><h3>Memory</h3><p>由文本对话提炼或用户明确要求保存的长期背景。</p></article>
+        <article class="card"><h3>CreativeAsset</h3><p>图片、视频、音乐、参考素材、分身和公开／私密状态。</p></article>
+        <article class="card"><h3>CloudFile</h3><p>文档、PPT、表格、录音产物、编程应用与上传文件。</p></article>
+        <article class="card"><h3>TaskRun</h3><p>目标、网页步骤、截图、接管事件、Cookie 状态和终态。</p></article>
+        <article class="card"><h3>Consent</h3><p>相机、相册、麦克风、位置、屏幕共享和训练开关。</p></article>
+        <article class="card"><h3>Subscription</h3><p>专业版系列会员、功能权益、额度与云存储扩容。</p></article>
+        <article class="card"><h3>CrossProductLink</h3><p>飞书云盘、抖音账号、电商、智能设备等授权关系。</p></article>
+      </div>
+      <div class="callout warning" style="margin-top:18px"><strong>关键一致性风险：</strong>删除聊天记录不等于删除记忆；创作资产默认进入“个人页 - 私密”，办公产物自动进入 AI 云盘，部分又同步飞书。用户面对的是多个生命周期不同的资产面。<span class="evidence">E03,E04,E06,E07</span></div>
+    </section>
+
+    <section id="experience">
+      <h2>用户情绪、想法与痛点</h2>
+      <div class="emotion">
+        <div><strong>发现：好奇</strong><span>“一个入口能不能替我完成更多事？”</span></div>
+        <div><strong>输入：轻松</strong><span>“我可以直接说、拍、传文件，不必学复杂操作。”</span></div>
+        <div><strong>执行：期待／焦虑</strong><span>“它正在做什么？会不会操作错页面？”</span></div>
+        <div><strong>结果：惊喜／怀疑</strong><span>“看起来完成了，但内容可靠吗、真的保存了吗？”</span></div>
+        <div><strong>沉淀：便利／负担</strong><span>“下次还能用，但我的记录究竟保存在哪里？”</span></div>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card"><h3>优势</h3><p>多模态输入降低表达成本；对话、创作、办公、任务执行形成广泛覆盖；记忆和云盘使一次结果可继续复用。</p></article>
+        <article class="card"><h3>痛点</h3><p>能力选择、权限、资产位置和跨产品关系复杂；任务执行和长期记忆扩大了用户对透明度与可控性的要求。</p></article>
+        <article class="card"><h3>信任缺口</h3><p>官方明确提示模型可能不准确、任务模式可能误操作；“生成成功”不能替代事实、资产和状态验证。</p></article>
+      </div>
+    </section>
+
+    <section id="business">
+      <h2>商业模式与防御能力</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>维度</th><th>拆解结论</th><th>证据／置信度</th></tr></thead>
+          <tbody>
+            <tr><td>变现触发</td><td>专业版系列会员、不同单项付费服务，以及超出免费空间后的云存储扩容。</td><td><span class="tag fact">页面事实</span> <span class="evidence">E06,E09</span></td></tr>
+            <tr><td>包装逻辑</td><td>不同付费功能资格不自动互通，权益、额度与价格以购买页面为准。</td><td><span class="tag fact">页面事实</span> <span class="evidence">E09</span></td></tr>
+            <tr><td>主要成本</td><td>大模型推理、搜索、图片／视频／音乐生成、浏览器执行、存储和语音处理。</td><td><span class="tag infer">合理推断</span></td></tr>
+            <tr><td>留存机制</td><td>历史对话、记忆、创作资产、AI 云盘、跨端与飞书同步提高迁移成本。</td><td><span class="tag infer">合理推断</span> <span class="evidence">E03,E04,E06,E07</span></td></tr>
+            <tr><td>增长机制</td><td>公开创作、制作同款、分享链接、个性化推荐与生态入口促进内容传播。</td><td><span class="tag fact">页面事实</span> + 推断 <span class="evidence">E03,E11</span></td></tr>
+            <tr><td>防御能力</td><td>模型矩阵、消费者分发、飞书办公、抖音内容／交易和硬件入口组成生态组合。</td><td><span class="tag infer">合理推断</span></td></tr>
+            <tr><td>未知</td><td>实时价格、免费额度、会员渗透率、任务成功率、推理成本和单用户经济性。</td><td><span class="tag unknown">尚未确认</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="opportunities">
+      <h2>体验问题与产品机会</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>优先级</th><th>证据型问题</th><th>产品机会</th><th>改进机制</th></tr></thead>
+          <tbody>
+            <tr><td><span class="priority">P0</span></td><td>任务模式会操作外部网页，并可能要求接管登录；官方提示存在误操作风险。</td><td>提供“执行计划—逐步授权—结果核对—撤销记录”的任务控制台。</td><td>让高风险动作可见、可停、可确认、可追责。</td></tr>
+            <tr><td><span class="priority">P0</span></td><td>聊天、记忆、个人页私密、AI 云盘和飞书拥有不同保存与删除语义。</td><td>统一资产账本，展示每份数据的存储位置、引用关系、权限和删除状态。</td><td>减少误删、残留和“找不到结果”的信任损失。</td></tr>
+            <tr><td><span class="priority">P0</span></td><td>生成式结果可能不准确，“完成”也可能只是模型或工具返回。</td><td>对搜索、文档、任务和办公产物分别增加来源、完整性与最终状态验证。</td><td>把“已生成”升级为“已核验、可使用”。</td></tr>
+            <tr><td><span class="priority p1">P1</span></td><td>记忆可能自动形成、容量覆盖，删除和停止引用存在延迟。</td><td>在回答旁显示“本轮引用了哪些记忆”，支持即时排除和版本记录。</td><td>提升个性化的可解释性与纠偏效率。</td></tr>
+            <tr><td><span class="priority p1">P1</span></td><td>功能面广，用户需要理解何时用搜索、创作、办公或任务模式。</td><td>基于目标推荐工作流，同时显示即将使用的数据、工具和可能费用。</td><td>降低选择成本，避免意外授权或消耗额度。</td></tr>
+            <tr><td><span class="priority p1">P1</span></td><td>公开创作可暴露提示词、参考素材或分身形象，开关决定暴露范围。</td><td>发布前提供隐私预览和素材授权检查，默认最小公开。</td><td>减少肖像、版权和意外公开风险。</td></tr>
+            <tr><td><span class="priority p2">P2</span></td><td>不同端、账号、地区和版本的功能可能不同。</td><td>建立实时能力矩阵和迁移提示，明确当前端能做什么、结果会去哪。</td><td>减少用户对宣传与实际可用性的落差。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="gaps">
+      <h2>尚未确认与下一轮测试</h2>
+      <div class="grid">
+        <article class="card"><h3>Q01 首页路由</h3><p>输入同一任务时，产品如何推荐搜索、创作、办公或任务模式？</p></article>
+        <article class="card"><h3>Q02 任务确认门</h3><p>下单、发布、发送、覆盖和付费等不可逆动作是否逐项确认？</p></article>
+        <article class="card"><h3>Q03 失败恢复</h3><p>任务、生成和同步失败后，是否保留中间结果并避免重复扣费？</p></article>
+        <article class="card"><h3>Q04 资产一致性</h3><p>删除对话、私密创作、云盘文件或飞书文件后，其他位置如何变化？</p></article>
+        <article class="card"><h3>Q05 会员权益</h3><p>专业版的实时价格、额度、跨端权益和单项付费边界是什么？</p></article>
+        <article class="card"><h3>Q06 质量验证</h3><p>搜索引用、PPT 内容、任务结果和跨模态生成是否有独立验证层？</p></article>
+      </div>
+    </section>
+
+    <section id="evidence">
+      <h2>证据索引</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>官方来源</th><th>直接可见事实</th><th>支持结论</th><th>限制</th></tr></thead>
+          <tbody>
+            <tr><td class="evidence">E01</td><td><a href="https://www.doubao.com/about">豆包官网</a></td><td>展示文字创作、视觉创作、知识获取和音乐创作。</td><td>能力广度与创作定位。</td><td>不证明登录后实时入口和额度。</td></tr>
+            <tr><td class="evidence">E02</td><td><a href="https://www.doubao.com/legal/feature_intro">功能介绍</a></td><td>说明智能助手、语音输入／输出、打断和自定义智能体，并提示内容可能不准确。</td><td>基础交互与风险提示。</td><td>部分文案可能早于当前版本。</td></tr>
+            <tr><td class="evidence">E03</td><td><a href="https://www.doubao.com/legal/privacy">隐私政策：对话与创作</a></td><td>列出多模态输入、实时搜索、记忆、生图／视频、AI 写真、私密保存和公开发布。</td><td>核心输入、创作资产和隐私机制。</td><td>协议覆盖不等于全部账号开放。</td></tr>
+            <tr><td class="evidence">E04</td><td><a href="https://www.doubao.com/legal/privacy">隐私政策：AI 办公</a></td><td>PPT、写作、录音转写、编程产物和云盘／飞书协作。</td><td>办公价值链与跨产品资产。</td><td>未实测生成和同步质量。</td></tr>
+            <tr><td class="evidence">E05</td><td><a href="https://www.doubao.com/legal/privacy">隐私政策：任务模式</a></td><td>可能调用本地或远程浏览器、展示动作和截图、允许终止，登录时可能需用户接管。</td><td>执行、接管、中断与 Cookie 机制。</td><td>具体确认门和失败 UI 未知。</td></tr>
+            <tr><td class="evidence">E06</td><td><a href="https://www.doubao.com/legal/ai_space">云盘使用须知</a></td><td>AI 办公产物和对话上传文件自动入云盘；提供上传、新建文件夹、免费空间和付费扩容。</td><td>资产沉淀与云存储变现。</td><td>实时容量和价格未知。</td></tr>
+            <tr><td class="evidence">E07</td><td><a href="https://www.doubao.com/legal/memory_faq">记忆功能 FAQ</a></td><td>记忆来自文本对话，可开关、查阅、删除；有容量和刷新延迟，删聊天不等于删记忆。</td><td>长期上下文与数据一致性风险。</td><td>实际命中规则与精度未知。</td></tr>
+            <tr><td class="evidence">E08</td><td><a href="https://www.doubao.com/legal/instructions">算法及模型备案</a></td><td>列出文本、搜索、文生图、视频和音乐模型，并提示准确性和安全边界。</td><td>模型能力与验证需求。</td><td>不证明内部模型路由。</td></tr>
+            <tr><td class="evidence">E09</td><td><a href="https://www.doubao.com/legal/ey01">付费服务协议</a></td><td>覆盖专业版系列会员；不同付费功能、权益、额度和跨端资格以页面为准。</td><td>会员变现与包装边界。</td><td>实时价格和权益页未获取。</td></tr>
+            <tr><td class="evidence">E10</td><td><a href="https://www.doubao.com/legal/terms">用户协议</a></td><td>产品形态包括网页、App、插件、小程序、SDK、API；AI 云盘支持生成和上传资产管理。</td><td>多端覆盖和平台边界。</td><td>不证明每个端功能一致。</td></tr>
+            <tr><td class="evidence">E11</td><td><a href="https://www.doubao.com/legal/privacy">隐私政策：推荐与训练</a></td><td>个性化推荐可使用输入和行为信息；个人版可关闭“帮助模型改进效果”。</td><td>增长、反馈与隐私控制。</td><td>推荐算法和训练数据流不可见。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">本报告基于豆包公开页面与官方规则形成，不代表豆包官方立场。所有重要结论按页面事实、合理推断和尚未确认分级；未读取账号数据，也未还原隐藏思维链、官方 Prompt 或内部工具调用。</div>
+  </footer>
+</body>
+</html>
